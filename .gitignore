@@ -3,3 +3,6 @@
 *.class
 /lib/
 .env
+/db/pgadmin/.pgpass
+/target/
+*.class

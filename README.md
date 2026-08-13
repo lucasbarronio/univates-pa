@@ -1,18 +1,70 @@
-## Getting Started
+# Programação Avançada
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Projeto em Java com Maven para exercícios da disciplina de Programação Avançada, incluindo acesso a banco de dados PostgreSQL e uso de Docker para subir o ambiente de desenvolvimento.
 
-## Folder Structure
+## Stack
 
-The workspace contains two folders by default, where:
+- Java 21
+- Maven
+- PostgreSQL 16
+- pgAdmin 4
+- Docker e Docker Compose
+- Bibliotecas: PostgreSQL JDBC Driver
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Pré-requisitos
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+Antes de rodar o projeto, confirme que os seguintes itens estão instalados na máquina:
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+- Java 21
+- Maven 3.9+
+- Docker
+- Docker Compose
 
-## Dependency Management
+## Desenvolvimento
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+A aplicação usa PostgreSQL localmente e o pgAdmin para visualizar e consultar o banco.
+
+### 1) Subir os containers
+
+```bash
+docker compose up -d
+```
+
+### 2) Acessar o pgAdmin
+
+Abra no navegador e conecte-se com as credenciais padrão:
+
+```text
+http://localhost:8080
+
+admin@admin.com
+admin
+```
+
+### 3) Compilar o projeto
+
+```bash
+mvn compile
+```
+
+### 4) Executar uma classe Java
+
+```bash
+mvn exec:java -Dexec.mainClass=Aula3.CadastrarVarios
+```
+
+## Comandos úteis
+
+```bash
+# Encerrar ambiente
+docker compose down
+
+# Encerrar ambiente limpando volumes
+docker compose down -v
+
+# Limpar build anterior
+mvn clean
+
+# Recompilar do zero
+mvn clean compile
+```
